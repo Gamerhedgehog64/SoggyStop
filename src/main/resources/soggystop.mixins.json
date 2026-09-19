@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.gamerhedgehog64.soggystop.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MixingameRenderer"],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

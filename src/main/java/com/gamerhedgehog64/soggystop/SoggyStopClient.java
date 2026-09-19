@@ -1,8 +1,8 @@
 package com.gamerhedgehog64.soggystop;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import com.gamerhedgehog64.soggystop.client.HitstopGui;
+import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,13 +10,17 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import static net.minecraft.world.entity.EntityType.PLAYER;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = SoggyStop.MOD_ID, dist = Dist.CLIENT)
@@ -25,24 +29,70 @@ import org.slf4j.LoggerFactory;
 public class SoggyStopClient {
     private static final Logger log = LoggerFactory.getLogger(SoggyStopClient.class);
 
+    private static boolean shouldRenderHitstop = false;
+    private static int delay_remaining;
+
     public SoggyStopClient(IEventBus modEventBus, ModContainer container) {
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         NeoForge.EVENT_BUS.addListener(this::onCrit);
+        NeoForge.EVENT_BUS.addListener(this::onClientTick);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerAttack);
+        NeoForge.EVENT_BUS.addListener(this::onShieldBlock);
 
         modEventBus.addListener(this::guiRegister);
     }
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-
+        log.info(ResourceLocation.fromNamespaceAndPath("soggystop","textures/soggycat.png").toString());
     }
-    private void guiRegister(RegisterGuiLayersEvent event) {
+    public static final LayeredDraw.Layer SOGGYLAYER = (GuiGraphics, DeltaTracker) ->{
+        if(shouldRenderHitstop){
+            HitstopGui.setVisible(true);
+            HitstopGui.render(GuiGraphics,DeltaTracker);
+        }
+        else {
+            HitstopGui.setVisible(false);
+        }
 
+    };
+
+    private void guiRegister(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.parse("soggystop:soggylayer"), SOGGYLAYER);
     }
     private void onCrit(CriticalHitEvent event) {
-        log.info("soggy");
+        if(Config.CAUSE.get().equals(Config.histop_causes.CRITICAL_HIT)){
+            if(event.isCriticalHit()){
+                delay_remaining = Config.HITSTOP_TIME.get();
+                shouldRenderHitstop = true;
+            }
+        }
+    }
+    private void onPlayerAttack(AttackEntityEvent event){
+        if(Config.CAUSE.get().equals(Config.histop_causes.ALL_ATTACKS)){
+            delay_remaining = Config.HITSTOP_TIME.get();
+            shouldRenderHitstop = true;
+        }
+    }
+    private void onShieldBlock(LivingShieldBlockEvent event){
+        if(Config.CAUSE.get().equals(Config.histop_causes.SHIELD_BLOCK) && event.getEntity().getType() == PLAYER && event.getBlocked()){
+            delay_remaining = Config.HITSTOP_TIME.get();
+            shouldRenderHitstop = true;
+        }
+    }
+    private void onClientTick(ClientTickEvent.Pre event){
+        if(delay_remaining>0){
+            delay_remaining--;
+        }
+        else {
+            shouldRenderHitstop = false;
+
+        }
+    }
+    public static boolean getShouldRenderHitstop() {
+        return shouldRenderHitstop;
     }
 }

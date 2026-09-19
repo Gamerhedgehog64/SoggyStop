@@ -1,0 +1,13 @@
+{
+  "soggystop.configuration.title": "SoggyStop Config",
+  "soggystop.configuration.section.soggystop.client.toml": "SoggyStop Config",
+  "soggystop.configuration.section.soggystop.client.toml.title": "SoggyStop Config",
+  "soggystop.configuration.hitstop_enabled": "Mod Enabled",
+  "soggystop.configuration.hitstop_enabled.tooltip": "Whether or not hitstop is enabled",
+  "soggystop.configuration.sogs_enabled": "Sogs Enabled",
+  "soggystop.configuration.sogs_enabled.tooltip": "Soggy or No?",
+  "soggystop.configuration.hitstop_ticks": "Hitstop ticks",
+  "soggystop.configuration.hitstop_ticks.tooltip": "How long Hitstop lasts in ticks.",
+  "soggystop.configuration.hitstop_cause": "Hitstop trigger",
+  "soggystop.configuration.hitstop_cause.tooltip": "What causes Hitstop to occur."
+}
