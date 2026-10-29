@@ -1,6 +1,8 @@
 package com.gamerhedgehog64.soggystop;
 
+
 import net.neoforged.neoforge.common.ModConfigSpec;
+
 
 
 // An example config class. This is not required, but it's a good idea to have one to keep your config organized.
@@ -21,6 +23,12 @@ public class Config {
     public static final ModConfigSpec.EnumValue<histop_causes> CAUSE = BUILDER
             .comment("What causes hitstop to occur.")
             .defineEnum("hitstop_cause", histop_causes.CRITICAL_HIT);
+    public static final ModConfigSpec.BooleanValue SOUND_EFFECTS_ENABLED = BUILDER
+            .comment("Toggles a sound effect to play when you hitstop.")
+            .define("sound_effects_enabled",true);
+    public static final ModConfigSpec.DoubleValue SOUND_EFFECT_VOLUME = BUILDER
+            .comment("The volume to play hitstop sounds at.")
+            .defineInRange("sound_effect_volume",0.5,0.1,1.0);
 
     static final ModConfigSpec SPEC = BUILDER.build();
 }

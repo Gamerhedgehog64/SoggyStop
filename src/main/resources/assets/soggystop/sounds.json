@@ -1,0 +1,10 @@
+{
+  "ultrakill_hitstop": {
+    "sounds": [
+      {
+        "name": "soggystop:ultrakill_hitstop",
+        "type": "file"
+      }
+    ]
+  }
+}

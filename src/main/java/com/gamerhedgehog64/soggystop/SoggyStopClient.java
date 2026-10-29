@@ -1,8 +1,11 @@
 package com.gamerhedgehog64.soggystop;
 
 import com.gamerhedgehog64.soggystop.client.HitstopGui;
+import com.gamerhedgehog64.soggystop.client.SoundEffects;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 
 import static net.minecraft.world.entity.EntityType.PLAYER;
 
@@ -41,13 +45,14 @@ public class SoggyStopClient {
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
         NeoForge.EVENT_BUS.addListener(this::onPlayerAttack);
         NeoForge.EVENT_BUS.addListener(this::onShieldBlock);
+        SoundEffects.SOUND_EVENTS.register(modEventBus);
 
         modEventBus.addListener(this::guiRegister);
     }
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        log.info(ResourceLocation.fromNamespaceAndPath("soggystop","textures/soggycat.png").toString());
+
     }
     public static final LayeredDraw.Layer SOGGYLAYER = (GuiGraphics, DeltaTracker) ->{
         if(shouldRenderHitstop){
@@ -60,6 +65,13 @@ public class SoggyStopClient {
 
     };
 
+    private void playSoundEffects(Player source) {
+        source.playSound(SoundEffects.UK_HITSTOP_SOUND.get(),Config.SOUND_EFFECT_VOLUME.get().floatValue(),1);
+    }
+    private void playSoundEffects(Entity source) {
+        source.playSound(SoundEffects.UK_HITSTOP_SOUND.get(),Config.SOUND_EFFECT_VOLUME.get().floatValue(),1);
+    }
+
     private void guiRegister(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ResourceLocation.parse("soggystop:soggylayer"), SOGGYLAYER);
     }
@@ -68,6 +80,10 @@ public class SoggyStopClient {
             if(event.isCriticalHit()){
                 delay_remaining = Config.HITSTOP_TIME.get();
                 shouldRenderHitstop = true;
+                if(Config.SOUND_EFFECTS_ENABLED.get()){
+                    playSoundEffects(event.getEntity());
+                }
+
             }
         }
     }
@@ -75,12 +91,18 @@ public class SoggyStopClient {
         if(Config.CAUSE.get().equals(Config.histop_causes.ALL_ATTACKS)){
             delay_remaining = Config.HITSTOP_TIME.get();
             shouldRenderHitstop = true;
+            if(Config.SOUND_EFFECTS_ENABLED.get()){
+                playSoundEffects(event.getEntity());
+            }
         }
     }
     private void onShieldBlock(LivingShieldBlockEvent event){
         if(Config.CAUSE.get().equals(Config.histop_causes.SHIELD_BLOCK) && event.getEntity().getType() == PLAYER && event.getBlocked()){
             delay_remaining = Config.HITSTOP_TIME.get();
             shouldRenderHitstop = true;
+            if(Config.SOUND_EFFECTS_ENABLED.get()){
+                playSoundEffects(event.getEntity());
+            }
         }
     }
     private void onClientTick(ClientTickEvent.Pre event){
