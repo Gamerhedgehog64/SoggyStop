@@ -46,7 +46,7 @@ authors="${mod_authors}"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Ultrakill hitstop added to Minecraft! With optional Sogs!
+ULTRAKILL inspired hitstop added to Minecraft! With optional Sogs!
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
