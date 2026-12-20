@@ -36,7 +36,7 @@ displayName="${mod_name}" #mandatory
 displayURL="https://github.com/Gamerhedgehog64/SoggyStop" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-logoFile="soggycat_icon.png" #optional
+logoFile="soggystopicon.png" #optional
 
 # A text field displayed in the mod UI
 credits="Core idea help from DatoneDingus!" #optional
