@@ -13,5 +13,7 @@
   "soggystop.configuration.sound_effects_enabled": "Sound Effects Enabled",
   "soggystop.configuration.sound_effects_enabled.tooltip": "Toggles a sound effect to play when you hitstop.",
   "soggystop.configuration.sound_effect_volume": "Sound Effects Volume",
-  "soggystop.configuration.sound_effect_volume.tooltip": "The volume to play hitstop sounds at."
+  "soggystop.configuration.sound_effect_volume.tooltip": "The volume to play hitstop sounds at.",
+  "soggystop.configuration.sound_effect": "Sound Effect",
+  "soggystop.configuration.sound_effect.tooltip": "Specifies which sound effect to use upon hitstop"
 }

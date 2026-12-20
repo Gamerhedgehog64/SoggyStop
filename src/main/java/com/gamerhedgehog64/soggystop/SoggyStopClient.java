@@ -4,6 +4,7 @@ import com.gamerhedgehog64.soggystop.client.HitstopGui;
 import com.gamerhedgehog64.soggystop.client.SoundEffects;
 import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
@@ -66,10 +67,30 @@ public class SoggyStopClient {
     };
 
     private void playSoundEffects(Player source) {
-        source.playSound(SoundEffects.UK_HITSTOP_SOUND.get(),Config.SOUND_EFFECT_VOLUME.get().floatValue(),1);
+        Enum<Config.hitstop_sounds> sound_effect = Config.SOUND_EFFECT.get();
+        switch (sound_effect.toString()) {
+            case "ANVIL_LAND" ->
+                    source.playSound(SoundEvents.ANVIL_LAND, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "TRIDENT_THUNDER" ->
+                    source.playSound(SoundEvents.TRIDENT_THUNDER.value(), Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "IRON_GOLEM_REPAIR" ->
+                    source.playSound(SoundEvents.IRON_GOLEM_REPAIR, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "SHIELD_BLOCK" ->
+                    source.playSound(SoundEvents.SHIELD_BLOCK, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+        }
     }
     private void playSoundEffects(Entity source) {
-        source.playSound(SoundEffects.UK_HITSTOP_SOUND.get(),Config.SOUND_EFFECT_VOLUME.get().floatValue(),1);
+        Enum<Config.hitstop_sounds> sound_effect = Config.SOUND_EFFECT.get();
+        switch (sound_effect.toString()) {
+            case "ANVIL_LAND" ->
+                    source.playSound(SoundEvents.ANVIL_LAND, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "TRIDENT_THUNDER" ->
+                    source.playSound(SoundEvents.TRIDENT_THUNDER.value(), Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "IRON_GOLEM_REPAIR" ->
+                    source.playSound(SoundEvents.IRON_GOLEM_REPAIR, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+            case "SHIELD_BLOCK" ->
+                    source.playSound(SoundEvents.SHIELD_BLOCK, Config.SOUND_EFFECT_VOLUME.get().floatValue(), 1);
+        }
     }
 
     private void guiRegister(RegisterGuiLayersEvent event) {

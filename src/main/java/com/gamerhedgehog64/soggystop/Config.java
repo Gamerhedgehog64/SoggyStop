@@ -26,6 +26,10 @@ public class Config {
     public static final ModConfigSpec.BooleanValue SOUND_EFFECTS_ENABLED = BUILDER
             .comment("Toggles a sound effect to play when you hitstop.")
             .define("sound_effects_enabled",true);
+    public enum hitstop_sounds {TRIDENT_THUNDER, IRON_GOLEM_REPAIR, ANVIL_LAND, SHIELD_BLOCK}
+    public static final ModConfigSpec.EnumValue<hitstop_sounds> SOUND_EFFECT = BUILDER
+            .comment("Specifies a sound event to play when hitstop occurs.")
+            .defineEnum("hitstop_sounds", hitstop_sounds.ANVIL_LAND);
     public static final ModConfigSpec.DoubleValue SOUND_EFFECT_VOLUME = BUILDER
             .comment("The volume to play hitstop sounds at.")
             .defineInRange("sound_effect_volume",0.5,0.1,1.0);
